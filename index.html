@@ -1,0 +1,693 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year, Yael ♡</title>
+
+<style>
+:root {
+    --pink: #f5b7ca;
+    --rose: #bd7898;
+    --lavender: #d8c5f2;
+    --gold: #d8b36a;
+    --cream: #fffaf2;
+    --navy: #37304c;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    min-height: 100%;
+    font-family: Georgia, serif;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background:
+        radial-gradient(circle at 15% 20%, #fff0f5 0, transparent 35%),
+        radial-gradient(circle at 85% 80%, #eee4fa 0, transparent 40%),
+        #fffaf7;
+    transition: background 2s ease;
+}
+
+.background-glow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+        radial-gradient(circle at 50% 0%, #f7dce655, transparent 45%),
+        radial-gradient(circle at 0% 100%, #e6d6f655, transparent 40%);
+}
+
+.stage {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    position: relative;
+    padding: 25px;
+    z-index: 2;
+}
+
+.top-decoration {
+    color: #c5a16a;
+    font-size: 13px;
+    letter-spacing: 7px;
+    margin-bottom: 30px;
+    animation: softGlow 3s infinite;
+}
+
+#click-text {
+    color: #9b5276;
+    font-size: clamp(27px, 5vw, 42px);
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 65px;
+    animation: blink 1.8s infinite;
+}
+
+.subtitle {
+    color: #aa849b;
+    font-size: 14px;
+    margin-top: -45px;
+    margin-bottom: 65px;
+    text-align: center;
+    letter-spacing: 3px;
+}
+
+@keyframes blink {
+    50% { opacity: .45; }
+}
+
+@keyframes softGlow {
+    50% { opacity: .5; }
+}
+
+.heart {
+    width: 100px;
+    height: 100px;
+    background: #e77e9f;
+    position: relative;
+    transform: rotate(-45deg);
+    animation: beat 1s infinite;
+    cursor: pointer;
+    box-shadow: 0 5px 25px #e77e9f66;
+    z-index: 5;
+}
+
+.heart::before,
+.heart::after {
+    content: "";
+    width: 100px;
+    height: 100px;
+    background: #e77e9f;
+    border-radius: 50%;
+    position: absolute;
+}
+
+.heart::before {
+    top: -50px;
+    left: 0;
+}
+
+.heart::after {
+    top: 0;
+    left: 50px;
+}
+
+@keyframes beat {
+    0%, 100% {
+        transform: scale(1) rotate(-45deg);
+    }
+    50% {
+        transform: scale(1.15) rotate(-45deg);
+    }
+}
+
+#night-overlay {
+    position: fixed;
+    inset: 0;
+    background: #171323;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 15;
+    transition: opacity 1.8s ease;
+}
+
+#night-overlay.active {
+    opacity: 1;
+}
+
+#fireworks {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 20;
+    opacity: 0;
+    transition: opacity 1.8s ease;
+}
+
+#fireworks.active {
+    opacity: 1;
+}
+
+.letter {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -47%) scale(.97);
+    width: min(850px, 92%);
+    max-height: 85vh;
+    opacity: 0;
+    visibility: hidden;
+    overflow-y: auto;
+    background: linear-gradient(145deg, #fffefa, #fffaf8);
+    padding: 42px 48px;
+    border-radius: 18px;
+    border: 1px solid #e8d5c5;
+    box-shadow:
+        0 15px 45px #55334a20,
+        0 0 35px #e8b9d455,
+        inset 0 0 25px #fff4e8;
+    z-index: 30;
+    transition:
+        opacity 2s ease,
+        transform 2s ease,
+        visibility 2s;
+    line-height: 1.9;
+    color: #51434b;
+    scrollbar-width: thin;
+    scrollbar-color: #dfbfd0 transparent;
+}
+
+.letter.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.letter-top {
+    text-align: center;
+    color: #c5a16a;
+    font-size: 16px;
+    letter-spacing: 8px;
+    margin-bottom: 18px;
+}
+
+.letter .year {
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: 5px;
+    font-weight: bold;
+    background: linear-gradient(
+        90deg,
+        #b9829b,
+        #d8b36a,
+        #bd7898,
+        #d8b36a
+    );
+    background-size: 200% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: yearShimmer 5s linear infinite;
+    margin-bottom: 10px;
+}
+
+@keyframes yearShimmer {
+    to { background-position: 200% center; }
+}
+
+.letter-divider {
+    text-align: center;
+    color: #d3b27a;
+    letter-spacing: 5px;
+    font-size: 13px;
+    margin: 15px 0 25px;
+}
+
+.letter h2 {
+    text-align: center;
+    font-size: 30px;
+    color: #a65e7d;
+    margin: 0 0 25px;
+    font-weight: normal;
+}
+
+.letter p {
+    white-space: pre-wrap;
+    text-indent: 1.2em;
+    font-size: 16px;
+    margin: 15px 0;
+    line-height: 2;
+}
+
+.letter .signature {
+    text-align: right;
+    font-weight: bold;
+    color: #a65e7d;
+    margin-top: 30px;
+    line-height: 1.8;
+}
+
+.signature-decoration {
+    text-align: right;
+    color: #d0ad70;
+    letter-spacing: 5px;
+    margin-top: 20px;
+}
+
+.twinkle {
+    position: fixed;
+    pointer-events: none;
+    user-select: none;
+    z-index: 1;
+    color: #d6b4d9;
+    animation: twinkle 3s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: .12;
+        transform: scale(.7) rotate(0deg);
+    }
+    50% {
+        opacity: .8;
+        transform: scale(1.2) rotate(25deg);
+    }
+}
+
+.gold-sparkle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 1;
+    color: #d9b66e;
+    opacity: 0;
+    animation: sparkleFloat 7s ease-in-out forwards;
+}
+
+@keyframes sparkleFloat {
+    0% {
+        opacity: 0;
+        transform: translateY(20px) scale(.5) rotate(0deg);
+    }
+    30% { opacity: .65; }
+    70% { opacity: .45; }
+    100% {
+        opacity: 0;
+        transform: translateY(-70px) scale(1.1) rotate(90deg);
+    }
+}
+
+.falling {
+    position: fixed;
+    top: -40px;
+    pointer-events: none;
+    user-select: none;
+    z-index: 1;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@media(max-width: 520px) {
+    #click-text {
+        margin-bottom: 45px;
+    }
+
+    .subtitle {
+        margin-bottom: 45px;
+        font-size: 12px;
+    }
+
+    .letter {
+        padding: 28px 23px;
+        width: 94%;
+        max-height: 88vh;
+    }
+
+    .letter h2 {
+        font-size: 24px;
+    }
+
+    .letter p {
+        font-size: 14px;
+        line-height: 1.9;
+    }
+
+    .letter .year {
+        font-size: 11px;
+    }
+
+    .letter-top {
+        font-size: 13px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-glow"></div>
+
+<canvas id="fireworks"></canvas>
+<div id="night-overlay"></div>
+
+<div class="stage">
+
+    <div class="top-decoration">✧ · ✦ · ✧</div>
+
+    <div id="click-text">
+        A little something for you...
+    </div>
+
+    <div class="subtitle">
+        ✦ HAPPY NEW YEAR 2027 ✦
+    </div>
+
+    <div class="heart" id="mainHeart"></div>
+
+</div>
+
+<article class="letter" id="letter">
+
+    <div class="letter-top">
+        ✧ · ✦ · ✧
+    </div>
+
+    <div class="year">
+        TWENTY TWENTY-SEVEN
+    </div>
+
+    <div class="letter-divider">
+        ─────── ✦ ───────
+    </div>
+
+    <h2>My Dearest, Yael</h2>
+
+    <p>Happy New year! I just wanted to take this time to remind you na kahit hindi na tayo as close as we used to be, you still hold a significant place in my life, bby !! :DD I know we don't get to talk or catch up as often, pero I genuinely appreciate how you still reach out whenever it matters. Those moments mean a lot to me. :)) 
+
+Kahit through our occasional interactions and the little updates I get from your stories, I'm genuinely happy seeing how far you've come. Nakakatuwa to see you grow and experience new things, and I'm really proud of the person you're becoming, always !! Please know na I'm always rooting for you and your success.
+
+For this year, I wish you nothing but the best, Yael!! Sana mas marami pang opportunities na dumating for you, dreams na matupad, and experiences that make you smile n happy. I hope you're surrounded by the kind of love you genuinely deserve. Sana patuloy kang mahalin nang tama, especially by Angel and the people you choose to keep close to you.
+
+I also hope we get to catch up more this year!! I'd love to hear about what's been happening in your life and kahit hindi man tayo palaging nag-uusap, I hope you know na you can always reach out to me too !! :DD 
+
+HAPPY NEW YEAR ULIT, YAEL!! I hope this year is especially kind to you and brings you so much happiness. I'm genuinely proud of you and excited to see where life takes you next. Always remember na may taong patuloy na sumusuporta at nagra-root for you. 
+
+Wishing you all the love and good things in the world!! 
+</p>
+
+    <div class="letter-divider">
+        ─────── ✧ ───────
+    </div>
+
+    <div class="signature">
+        Always and Forever,<br>
+        Your Athena ♡
+    </div>
+
+    <div class="signature-decoration">
+        ✦ · ✧ · ✦
+    </div>
+
+</article>
+
+<script>
+const mainHeart = document.getElementById("mainHeart");
+const clickText = document.getElementById("click-text");
+const subtitle = document.querySelector(".subtitle");
+const letter = document.getElementById("letter");
+const nightOverlay = document.getElementById("night-overlay");
+
+let opened = false;
+
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+let fireworksActive = false;
+let animationFrame;
+let fireworkTimer;
+
+const colors = [
+    "#e77e9f",
+    "#d8a9c8",
+    "#c7b5ed",
+    "#e9c477",
+    "#f3b6a9",
+    "#ffffff",
+    "#f8dca5"
+];
+
+function resizeCanvas() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvas.width = window.innerWidth * dpr;
+    canvas.height = window.innerHeight * dpr;
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+function createFirework() {
+    const x = Math.random() * window.innerWidth;
+    const y = Math.random() * (window.innerHeight * .55)
+        + window.innerHeight * .08;
+
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    const count = 75;
+
+    for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count;
+        const speed = Math.random() * 4 + 1.5;
+
+        particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            radius: Math.random() * 2.5 + 1,
+            color,
+            gravity: .035
+        });
+    }
+}
+
+function animateFireworks() {
+    if (!fireworksActive) return;
+
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+    particles = particles.filter(particle => {
+        particle.x += particle.vx;
+        particle.y += particle.vy;
+
+        particle.vy += particle.gravity;
+        particle.vx *= .985;
+        particle.vy *= .985;
+        particle.alpha -= .012;
+
+        if (particle.alpha <= 0) return false;
+
+        ctx.globalAlpha = particle.alpha;
+        ctx.beginPath();
+
+        ctx.arc(
+            particle.x,
+            particle.y,
+            particle.radius,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fillStyle = particle.color;
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = particle.color;
+        ctx.fill();
+
+        return true;
+    });
+
+    ctx.globalAlpha = 1;
+    ctx.shadowBlur = 0;
+
+    animationFrame = requestAnimationFrame(animateFireworks);
+}
+
+function startFireworks() {
+    nightOverlay.classList.add("active");
+
+    setTimeout(() => {
+        fireworksActive = true;
+        canvas.classList.add("active");
+
+        animateFireworks();
+        createFirework();
+
+        fireworkTimer = setInterval(createFirework, 450);
+    }, 700);
+
+    setTimeout(() => {
+        clearInterval(fireworkTimer);
+
+        canvas.classList.remove("active");
+
+        revealLetter();
+
+        nightOverlay.classList.remove("active");
+
+        setTimeout(() => {
+            fireworksActive = false;
+            cancelAnimationFrame(animationFrame);
+
+            particles = [];
+            ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        }, 1800);
+
+    }, 4000);
+}
+
+function revealLetter() {
+    document.body.style.background =
+        "linear-gradient(135deg, #fce1e8, #e8dcf8, #fff0d9)";
+
+    letter.classList.add("show");
+
+    startReadingEffects();
+}
+
+mainHeart.addEventListener("click", () => {
+    if (opened) return;
+
+    opened = true;
+
+    clickText.style.display = "none";
+    subtitle.style.display = "none";
+    mainHeart.style.display = "none";
+    document.querySelector(".top-decoration").style.display = "none";
+
+    startFireworks();
+});
+
+const twinkleSymbols = ["✦", "✧", "⋆", "·"];
+
+function createTwinkle() {
+    const star = document.createElement("div");
+
+    star.className = "twinkle";
+
+    star.textContent =
+        twinkleSymbols[
+            Math.floor(Math.random() * twinkleSymbols.length)
+        ];
+
+    const size = Math.random() * 13 + 9;
+    const leftSide = Math.random() < .5;
+
+    star.style.left = leftSide
+        ? Math.random() * 12 + "%"
+        : 88 + Math.random() * 10 + "%";
+
+    star.style.top = Math.random() * 100 + "vh";
+    star.style.fontSize = size + "px";
+    star.style.animationDelay = Math.random() * 2 + "s";
+
+    document.body.appendChild(star);
+
+    setTimeout(() => star.remove(), 5000);
+}
+
+function createGoldSparkle() {
+    const sparkle = document.createElement("div");
+
+    sparkle.className = "gold-sparkle";
+    sparkle.textContent = "✧";
+
+    sparkle.style.left = Math.random() * 100 + "vw";
+    sparkle.style.top = Math.random() * 100 + "vh";
+    sparkle.style.fontSize = Math.random() * 12 + 10 + "px";
+
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => sparkle.remove(), 7000);
+}
+
+const decorations = ["♡", "✦", "✧", "☆", "♥", "⋆"];
+
+const decorationColors = [
+    "#e77e9f",
+    "#d8a9c8",
+    "#c7b5ed",
+    "#e9c477",
+    "#f3b6a9",
+    "#ffffff"
+];
+
+function createDecoration() {
+    const el = document.createElement("div");
+
+    el.className = "falling";
+
+    el.textContent =
+        decorations[Math.floor(Math.random() * decorations.length)];
+
+    const size = Math.random() * 15 + 10;
+
+    el.style.fontSize = size + "px";
+    el.style.left = Math.random() * window.innerWidth + "px";
+
+    el.style.color =
+        decorationColors[
+            Math.floor(Math.random() * decorationColors.length)
+        ];
+
+    const duration = Math.random() * 4 + 5;
+
+    el.style.animationDuration = duration + "s";
+
+    document.body.appendChild(el);
+
+    setTimeout(() => el.remove(), duration * 1000);
+}
+
+let readingIntervals = [];
+
+function startReadingEffects() {
+    for (let i = 0; i < 12; i++) {
+        setTimeout(createTwinkle, i * 250);
+    }
+
+    readingIntervals.push(setInterval(createTwinkle, 1400));
+    readingIntervals.push(setInterval(createGoldSparkle, 2200));
+    readingIntervals.push(setInterval(createDecoration, 1200));
+}
+</script>
+
+</body>
+</html>
